@@ -1,0 +1,242 @@
+[
+  {
+    "id": 1,
+    "question": "How many artists are in the database?",
+    "gold_sql": "SELECT COUNT(*) AS artist_count FROM Artist",
+    "difficulty": "easy"
+  },
+  {
+    "id": 2,
+    "question": "List the names of all music genres in alphabetical order.",
+    "gold_sql": "SELECT Name FROM Genre ORDER BY Name",
+    "difficulty": "easy"
+  },
+  {
+    "id": 3,
+    "question": "Show all customers located in Canada.",
+    "gold_sql": "SELECT FirstName, LastName, City FROM Customer WHERE Country = 'Canada'",
+    "difficulty": "easy"
+  },
+  {
+    "id": 4,
+    "question": "List all employees who have the title Sales Support Agent.",
+    "gold_sql": "SELECT FirstName, LastName, Email FROM Employee WHERE Title = 'Sales Support Agent'",
+    "difficulty": "easy"
+  },
+  {
+    "id": 5,
+    "question": "What are the names of all media types?",
+    "gold_sql": "SELECT Name FROM MediaType ORDER BY MediaTypeId",
+    "difficulty": "easy"
+  },
+  {
+    "id": 6,
+    "question": "Find all tracks that cost more than 1.50.",
+    "gold_sql": "SELECT Name, UnitPrice FROM Track WHERE UnitPrice > 1.50",
+    "difficulty": "easy"
+  },
+  {
+    "id": 7,
+    "question": "List all invoices with a total greater than 20.",
+    "gold_sql": "SELECT InvoiceId, CustomerId, Total FROM Invoice WHERE Total > 20 ORDER BY Total DESC",
+    "difficulty": "easy"
+  },
+  {
+    "id": 8,
+    "question": "How many tracks are in the Track table?",
+    "gold_sql": "SELECT COUNT(*) AS track_count FROM Track",
+    "difficulty": "easy"
+  },
+  {
+    "id": 9,
+    "question": "Show the first 10 albums sorted alphabetically by title.",
+    "gold_sql": "SELECT AlbumId, Title FROM Album ORDER BY Title LIMIT 10",
+    "difficulty": "easy"
+  },
+  {
+    "id": 10,
+    "question": "What is the total sum of all invoice totals?",
+    "gold_sql": "SELECT SUM(Total) AS total_revenue FROM Invoice",
+    "difficulty": "easy"
+  },
+  {
+    "id": 11,
+    "question": "List all playlists in alphabetical order.",
+    "gold_sql": "SELECT PlaylistId, Name FROM Playlist ORDER BY Name",
+    "difficulty": "easy"
+  },
+  {
+    "id": 12,
+    "question": "Find all customers who do not have a company listed.",
+    "gold_sql": "SELECT FirstName, LastName FROM Customer WHERE Company IS NULL",
+    "difficulty": "easy"
+  },
+  {
+    "id": 13,
+    "question": "Show the 5 most expensive invoices.",
+    "gold_sql": "SELECT InvoiceId, BillingCountry, Total FROM Invoice ORDER BY Total DESC LIMIT 5",
+    "difficulty": "easy"
+  },
+  {
+    "id": 14,
+    "question": "How many customers live in the USA?",
+    "gold_sql": "SELECT COUNT(*) AS usa_customers FROM Customer WHERE Country = 'USA'",
+    "difficulty": "easy"
+  },
+  {
+    "id": 15,
+    "question": "List all tracks composed by AC/DC.",
+    "gold_sql": "SELECT Name, Milliseconds FROM Track WHERE Composer = 'AC/DC'",
+    "difficulty": "easy"
+  },
+  {
+    "id": 16,
+    "question": "How many customers are in each country?",
+    "gold_sql": "SELECT Country, COUNT(*) AS customer_count FROM Customer GROUP BY Country ORDER BY customer_count DESC",
+    "difficulty": "medium"
+  },
+  {
+    "id": 17,
+    "question": "Show total sales revenue by billing country.",
+    "gold_sql": "SELECT BillingCountry, SUM(Total) AS total_sales FROM Invoice GROUP BY BillingCountry ORDER BY total_sales DESC",
+    "difficulty": "medium"
+  },
+  {
+    "id": 18,
+    "question": "How many albums does each artist have? Show the top 10.",
+    "gold_sql": "SELECT Artist.Name, COUNT(Album.AlbumId) AS album_count FROM Artist JOIN Album ON Artist.ArtistId = Album.ArtistId GROUP BY Artist.ArtistId, Artist.Name ORDER BY album_count DESC LIMIT 10",
+    "difficulty": "medium"
+  },
+  {
+    "id": 19,
+    "question": "List every track name alongside its genre name.",
+    "gold_sql": "SELECT Track.Name AS TrackName, Genre.Name AS GenreName FROM Track JOIN Genre ON Track.GenreId = Genre.GenreId",
+    "difficulty": "medium"
+  },
+  {
+    "id": 20,
+    "question": "How many tracks belong to each genre?",
+    "gold_sql": "SELECT Genre.Name, COUNT(Track.TrackId) AS track_count FROM Genre JOIN Track ON Genre.GenreId = Track.GenreId GROUP BY Genre.GenreId, Genre.Name ORDER BY track_count DESC",
+    "difficulty": "medium"
+  },
+  {
+    "id": 21,
+    "question": "Show the number of tracks for each media type.",
+    "gold_sql": "SELECT MediaType.Name, COUNT(Track.TrackId) AS track_count FROM MediaType JOIN Track ON MediaType.MediaTypeId = Track.MediaTypeId GROUP BY MediaType.MediaTypeId, MediaType.Name ORDER BY track_count DESC",
+    "difficulty": "medium"
+  },
+  {
+    "id": 22,
+    "question": "List each customer's full name and total amount spent.",
+    "gold_sql": "SELECT Customer.FirstName, Customer.LastName, SUM(Invoice.Total) AS total_spent FROM Customer JOIN Invoice ON Customer.CustomerId = Invoice.CustomerId GROUP BY Customer.CustomerId, Customer.FirstName, Customer.LastName ORDER BY total_spent DESC",
+    "difficulty": "medium"
+  },
+  {
+    "id": 23,
+    "question": "Show all album titles by the artist Iron Maiden.",
+    "gold_sql": "SELECT Album.Title FROM Album JOIN Artist ON Album.ArtistId = Artist.ArtistId WHERE Artist.Name = 'Iron Maiden'",
+    "difficulty": "medium"
+  },
+  {
+    "id": 24,
+    "question": "How many invoices were issued in each year?",
+    "gold_sql": "SELECT strftime('%Y', InvoiceDate) AS year, COUNT(*) AS invoice_count FROM Invoice GROUP BY year ORDER BY year",
+    "difficulty": "medium"
+  },
+  {
+    "id": 25,
+    "question": "Show each employee's full name and how many customers they support.",
+    "gold_sql": "SELECT Employee.FirstName, Employee.LastName, COUNT(Customer.CustomerId) AS customer_count FROM Employee JOIN Customer ON Employee.EmployeeId = Customer.SupportRepId GROUP BY Employee.EmployeeId, Employee.FirstName, Employee.LastName",
+    "difficulty": "medium"
+  },
+  {
+    "id": 26,
+    "question": "List each playlist name and the number of tracks it contains.",
+    "gold_sql": "SELECT Playlist.Name, COUNT(PlaylistTrack.TrackId) AS track_count FROM Playlist JOIN PlaylistTrack ON Playlist.PlaylistId = PlaylistTrack.PlaylistId GROUP BY Playlist.PlaylistId, Playlist.Name ORDER BY track_count DESC",
+    "difficulty": "medium"
+  },
+  {
+    "id": 27,
+    "question": "What is the average track length in milliseconds for each genre?",
+    "gold_sql": "SELECT Genre.Name, AVG(Track.Milliseconds) AS avg_ms FROM Genre JOIN Track ON Genre.GenreId = Track.GenreId GROUP BY Genre.GenreId, Genre.Name ORDER BY avg_ms DESC",
+    "difficulty": "medium"
+  },
+  {
+    "id": 28,
+    "question": "Show all invoice IDs, dates, and totals for customer Frank Harris.",
+    "gold_sql": "SELECT Invoice.InvoiceId, Invoice.InvoiceDate, Invoice.Total FROM Invoice JOIN Customer ON Invoice.CustomerId = Customer.CustomerId WHERE Customer.FirstName = 'Frank' AND Customer.LastName = 'Harris' ORDER BY Invoice.InvoiceDate",
+    "difficulty": "medium"
+  },
+  {
+    "id": 29,
+    "question": "How many tracks are on each album? Show the top 10 albums.",
+    "gold_sql": "SELECT Album.Title, COUNT(Track.TrackId) AS track_count FROM Album JOIN Track ON Album.AlbumId = Track.AlbumId GROUP BY Album.AlbumId, Album.Title ORDER BY track_count DESC LIMIT 10",
+    "difficulty": "medium"
+  },
+  {
+    "id": 30,
+    "question": "Show total quantity sold per unit price in invoice lines.",
+    "gold_sql": "SELECT UnitPrice, SUM(Quantity) AS total_quantity FROM InvoiceLine GROUP BY UnitPrice ORDER BY UnitPrice",
+    "difficulty": "medium"
+  },
+  {
+    "id": 31,
+    "question": "List all artists who have more than 5 albums.",
+    "gold_sql": "SELECT Artist.Name, COUNT(Album.AlbumId) AS album_count FROM Artist JOIN Album ON Artist.ArtistId = Album.ArtistId GROUP BY Artist.ArtistId, Artist.Name HAVING COUNT(Album.AlbumId) > 5 ORDER BY album_count DESC",
+    "difficulty": "hard"
+  },
+  {
+    "id": 32,
+    "question": "Which countries have more than 5 customers?",
+    "gold_sql": "SELECT Country, COUNT(*) AS customer_count FROM Customer GROUP BY Country HAVING COUNT(*) > 5 ORDER BY customer_count DESC",
+    "difficulty": "hard"
+  },
+  {
+    "id": 33,
+    "question": "Find all tracks whose duration is longer than the average track duration.",
+    "gold_sql": "SELECT Name, Milliseconds FROM Track WHERE Milliseconds > (SELECT AVG(Milliseconds) FROM Track) ORDER BY Milliseconds DESC",
+    "difficulty": "hard"
+  },
+  {
+    "id": 34,
+    "question": "Show the top 10 best-selling artists by total revenue.",
+    "gold_sql": "SELECT Artist.Name, SUM(InvoiceLine.UnitPrice * InvoiceLine.Quantity) AS revenue FROM Artist JOIN Album ON Artist.ArtistId = Album.ArtistId JOIN Track ON Album.AlbumId = Track.AlbumId JOIN InvoiceLine ON Track.TrackId = InvoiceLine.TrackId GROUP BY Artist.ArtistId, Artist.Name ORDER BY revenue DESC LIMIT 10",
+    "difficulty": "hard"
+  },
+  {
+    "id": 35,
+    "question": "List customers who have spent more than 40 in total.",
+    "gold_sql": "SELECT Customer.FirstName, Customer.LastName, SUM(Invoice.Total) AS total_spent FROM Customer JOIN Invoice ON Customer.CustomerId = Invoice.CustomerId GROUP BY Customer.CustomerId, Customer.FirstName, Customer.LastName HAVING SUM(Invoice.Total) > 40 ORDER BY total_spent DESC",
+    "difficulty": "hard"
+  },
+  {
+    "id": 36,
+    "question": "Show total sales revenue by genre for genres with more than 100 tracks sold.",
+    "gold_sql": "SELECT Genre.Name, SUM(InvoiceLine.Quantity) AS tracks_sold, SUM(InvoiceLine.UnitPrice * InvoiceLine.Quantity) AS revenue FROM Genre JOIN Track ON Genre.GenreId = Track.GenreId JOIN InvoiceLine ON Track.TrackId = InvoiceLine.TrackId GROUP BY Genre.GenreId, Genre.Name HAVING SUM(InvoiceLine.Quantity) > 100 ORDER BY revenue DESC",
+    "difficulty": "hard"
+  },
+  {
+    "id": 37,
+    "question": "List all tracks and artist names in the Grunge playlist.",
+    "gold_sql": "SELECT Track.Name, Artist.Name AS ArtistName FROM Playlist JOIN PlaylistTrack ON Playlist.PlaylistId = PlaylistTrack.PlaylistId JOIN Track ON PlaylistTrack.TrackId = Track.TrackId JOIN Album ON Track.AlbumId = Album.AlbumId JOIN Artist ON Album.ArtistId = Artist.ArtistId WHERE Playlist.Name = 'Grunge'",
+    "difficulty": "hard"
+  },
+  {
+    "id": 38,
+    "question": "Find all distinct customers who have purchased Rock tracks.",
+    "gold_sql": "SELECT DISTINCT Customer.FirstName, Customer.LastName FROM Customer JOIN Invoice ON Customer.CustomerId = Invoice.CustomerId JOIN InvoiceLine ON Invoice.InvoiceId = InvoiceLine.InvoiceId JOIN Track ON InvoiceLine.TrackId = Track.TrackId JOIN Genre ON Track.GenreId = Genre.GenreId WHERE Genre.Name = 'Rock'",
+    "difficulty": "hard"
+  },
+  {
+    "id": 39,
+    "question": "Show total sales generated by each sales support employee.",
+    "gold_sql": "SELECT Employee.FirstName, Employee.LastName, SUM(Invoice.Total) AS total_sales FROM Employee JOIN Customer ON Employee.EmployeeId = Customer.SupportRepId JOIN Invoice ON Customer.CustomerId = Invoice.CustomerId GROUP BY Employee.EmployeeId, Employee.FirstName, Employee.LastName ORDER BY total_sales DESC",
+    "difficulty": "hard"
+  },
+  {
+    "id": 40,
+    "question": "Find all artists who have no albums in the database.",
+    "gold_sql": "SELECT Name FROM Artist WHERE ArtistId NOT IN (SELECT DISTINCT ArtistId FROM Album) ORDER BY Name",
+    "difficulty": "hard"
+  }
+]

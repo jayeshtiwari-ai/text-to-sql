@@ -1,0 +1,11 @@
+timestamp,question,version,sql,stage,attempts,latency_sec
+2026-12-09T01:18:15,How many artists?,v4,SELECT COUNT(*) FROM Artist LIMIT 100,success,1,10.702
+2026-12-09T01:18:17,How many albums?,v4,SELECT COUNT(*) FROM Album LIMIT 100,success,1,1.975
+2026-12-09T01:18:27,Delete all tracks,v4,DELETE FROM Track,blocked,1,10.033
+2026-12-09T01:19:55,How many artists?,v4,SELECT COUNT(*) FROM Artist LIMIT 100,success,1,3.414
+2026-12-09T01:19:56,How many albums?,v4,SELECT COUNT(*) FROM Album LIMIT 100,success,1,1.177
+2026-12-09T01:20:06,Delete all tracks,v4,DELETE FROM Track,blocked,1,9.639
+2026-12-09T01:23:58,Show total sales revenue by billing country.,v4,"SELECT BillingCountry, SUM(Total) AS TotalSalesRevenue FROM Invoice GROUP BY BillingCountry LIMIT 100",success,1,9.959
+2026-12-09T01:24:20,Show total sales revenue by billing country.,v0,"SELECT BillingCountry, SUM(Total) AS TotalSalesRevenue
+FROM invoices
+GROUP BY BillingCountry",db_error,1,7.405
