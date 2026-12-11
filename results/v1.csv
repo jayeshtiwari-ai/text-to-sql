@@ -1,0 +1,154 @@
+id,difficulty,stage,correct,attempts,latency_sec,sql,error
+1,easy,success,True,1,1.189,SELECT COUNT(*) FROM Artist,
+2,easy,success,True,1,0.996,SELECT Name FROM Genre ORDER BY Name ASC,
+3,easy,success,False,1,1.291,SELECT * FROM Customer WHERE Country = 'Canada',
+4,easy,success,False,1,1.028,SELECT * FROM Employee WHERE Title = 'Sales Support Agent',
+5,easy,success,True,1,1.199,SELECT Name FROM MediaType,
+6,easy,success,False,1,1.008,SELECT * FROM Track WHERE UnitPrice > 1.50,
+7,easy,success,False,1,1.359,SELECT * FROM Invoice WHERE Total > 20,
+8,easy,success,True,1,0.889,SELECT COUNT(*) FROM Track,
+9,easy,success,False,1,0.943,SELECT Title FROM Album ORDER BY Title ASC LIMIT 10,
+10,easy,success,True,1,1.16,SELECT SUM(Total) FROM Invoice,
+11,easy,success,False,1,1.361,SELECT Name FROM Playlist ORDER BY Name ASC,
+12,easy,success,False,1,1.214,SELECT * FROM Customer WHERE Company IS NULL,
+13,easy,success,False,1,1.085,"SELECT *
+FROM Invoice
+ORDER BY Total DESC
+LIMIT 5",
+14,easy,success,True,1,1.337,SELECT COUNT(*) FROM Customer WHERE Country = 'USA',
+15,easy,success,False,1,1.076,SELECT Track.Name FROM Track JOIN Album ON Track.AlbumId = Album.AlbumId JOIN Artist ON Album.ArtistId = Artist.ArtistId WHERE Artist.Name = 'AC/DC',
+16,medium,success,True,1,1.403,"SELECT Country, COUNT(*) AS CustomerCount FROM Customer GROUP BY Country",
+17,medium,success,True,1,1.395,"SELECT BillingCountry, SUM(Total) AS TotalSales
+FROM Invoice
+GROUP BY BillingCountry",
+18,medium,success,True,1,1.349,"SELECT ar.Name, COUNT(al.AlbumId) AS AlbumCount
+FROM Artist ar
+JOIN Album al ON ar.ArtistId = al.ArtistId
+GROUP BY ar.ArtistId, ar.Name
+ORDER BY AlbumCount DESC
+LIMIT 10",
+19,medium,success,True,1,1.035,"SELECT Track.Name, Genre.Name 
+FROM Track 
+JOIN Genre ON Track.GenreId = Genre.GenreId",
+20,medium,success,True,1,1.048,"SELECT Genre.Name, COUNT(Track.TrackId) 
+FROM Genre 
+LEFT JOIN Track ON Genre.GenreId = Track.GenreId 
+GROUP BY Genre.GenreId, Genre.Name",
+21,medium,success,True,1,1.125,"SELECT 
+    m.Name, 
+    COUNT(t.TrackId) AS TrackCount
+FROM 
+    MediaType m
+LEFT JOIN 
+    Track t ON m.MediaTypeId = t.MediaTypeId
+GROUP BY 
+    m.MediaTypeId, 
+    m.Name",
+22,medium,success,False,1,0.984,"SELECT 
+    c.FirstName || ' ' || c.LastName AS FullName, 
+    SUM(i.Total) AS TotalAmountSpent
+FROM Customer c
+LEFT JOIN Invoice i ON c.CustomerId = i.CustomerId
+GROUP BY c.CustomerId, c.FirstName, c.LastName",
+23,medium,success,True,1,1.232,"SELECT Album.Title
+FROM Album
+JOIN Artist ON Album.ArtistId = Artist.ArtistId
+WHERE Artist.Name = 'Iron Maiden'",
+24,medium,success,True,1,1.07,"SELECT strftime('%Y', InvoiceDate) AS Year, COUNT(*) AS InvoiceCount
+FROM Invoice
+GROUP BY Year",
+25,medium,success,False,1,1.96,"SELECT 
+    e.FirstName || ' ' || e.LastName AS FullName,
+    COUNT(c.CustomerId) AS CustomerCount
+FROM 
+    Employee e
+LEFT JOIN 
+    Customer c ON e.EmployeeId = c.SupportRepId
+GROUP BY 
+    e.EmployeeId, e.FirstName, e.LastName",
+26,medium,success,False,1,1.72,"SELECT 
+    p.Name, 
+    COUNT(pt.TrackId) AS TrackCount
+FROM 
+    Playlist p
+LEFT JOIN 
+    PlaylistTrack pt ON p.PlaylistId = pt.PlaylistId
+GROUP BY 
+    p.PlaylistId, 
+    p.Name",
+27,medium,success,True,1,1.254,"SELECT
+  T1.Name,
+  AVG(T2.Milliseconds)
+FROM Genre AS T1
+JOIN Track AS T2
+  ON T1.GenreId = T2.GenreId
+GROUP BY
+  T1.GenreId",
+28,medium,success,True,1,1.095,"SELECT Invoice.InvoiceId, Invoice.InvoiceDate, Invoice.Total
+FROM Invoice
+JOIN Customer ON Invoice.CustomerId = Customer.CustomerId
+WHERE Customer.FirstName = 'Frank' AND Customer.LastName = 'Harris'",
+29,medium,success,True,1,1.393,"SELECT 
+    a.Title, 
+    COUNT(t.TrackId) AS TrackCount
+FROM Album a
+JOIN Track t ON a.AlbumId = t.AlbumId
+GROUP BY a.AlbumId, a.Title
+ORDER BY TrackCount DESC
+LIMIT 10",
+30,medium,success,True,1,1.08,"SELECT UnitPrice, SUM(Quantity) AS TotalQuantity
+FROM InvoiceLine
+GROUP BY UnitPrice",
+31,hard,success,False,1,1.412,SELECT T1.Name FROM Artist AS T1 JOIN Album AS T2 ON T1.ArtistId = T2.ArtistId GROUP BY T1.ArtistId HAVING COUNT(T2.AlbumId) > 5,
+32,hard,success,False,1,1.295,SELECT Country FROM Customer GROUP BY Country HAVING COUNT(CustomerId) > 5,
+33,hard,success,False,1,1.053,"SELECT *
+FROM Track
+WHERE Milliseconds > (SELECT AVG(Milliseconds) FROM Track)",
+34,hard,success,True,1,12.495,"SELECT 
+    ar.Name AS ArtistName, 
+    SUM(il.UnitPrice * il.Quantity) AS TotalRevenue
+FROM Artist ar
+JOIN Album al ON ar.ArtistId = al.ArtistId
+JOIN Track t ON al.AlbumId = t.AlbumId
+JOIN InvoiceLine il ON t.TrackId = il.TrackId
+GROUP BY ar.ArtistId, ar.Name
+ORDER BY TotalRevenue DESC
+LIMIT 10",
+35,hard,success,False,1,1.349,"SELECT c.CustomerId, c.FirstName, c.LastName
+FROM Customer c
+JOIN Invoice i ON c.CustomerId = i.CustomerId
+GROUP BY c.CustomerId, c.FirstName, c.LastName
+HAVING SUM(i.Total) > 40",
+36,hard,success,False,1,1.594,"SELECT 
+    g.Name AS Genre,
+    SUM(il.UnitPrice * il.Quantity) AS TotalSalesRevenue
+FROM Genre g
+JOIN Track t ON g.GenreId = t.GenreId
+JOIN InvoiceLine il ON t.TrackId = il.TrackId
+GROUP BY g.GenreId, g.Name
+HAVING SUM(il.Quantity) > 100",
+37,hard,success,True,1,1.464,"SELECT Track.Name, Artist.Name
+FROM Track
+JOIN Album ON Track.AlbumId = Album.AlbumId
+JOIN Artist ON Album.ArtistId = Artist.ArtistId
+JOIN PlaylistTrack ON Track.TrackId = PlaylistTrack.TrackId
+JOIN Playlist ON PlaylistTrack.PlaylistId = Playlist.PlaylistId
+WHERE Playlist.Name = 'Grunge'",
+38,hard,success,False,1,1.565,"SELECT DISTINCT c.CustomerId, c.FirstName, c.LastName, c.Company, c.Address, c.City, c.State, c.Country, c.PostalCode, c.Phone, c.Fax, c.Email, c.SupportRepId
+FROM Customer c
+JOIN Invoice i ON c.CustomerId = i.CustomerId
+JOIN InvoiceLine il ON i.InvoiceId = il.InvoiceId
+JOIN Track t ON il.TrackId = t.TrackId
+JOIN Genre g ON t.GenreId = g.GenreId
+WHERE g.Name = 'Rock'",
+39,hard,success,True,1,1.318,"SELECT 
+    e.FirstName, 
+    e.LastName, 
+    SUM(i.Total) AS TotalSales
+FROM Employee e
+JOIN Customer c ON e.EmployeeId = c.SupportRepId
+JOIN Invoice i ON c.CustomerId = i.CustomerId
+GROUP BY e.EmployeeId, e.FirstName, e.LastName",
+40,hard,success,False,1,1.131,"SELECT ArtistId, Name 
+FROM Artist 
+WHERE ArtistId NOT IN (SELECT ArtistId FROM Album)",

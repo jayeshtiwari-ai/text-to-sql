@@ -43,18 +43,20 @@ def run_eval(version):
     for i, item in enumerate(questions):
         res = answer(item["question"], version)
         gold_df = run_query(item["gold_sql"])
+        correct = results_match(res["rows"], gold_df)
+        print(f"[{i + 1}/{len(questions)}] id={item['id']} stage={res['stage']} correct={correct}")
         records.append({
             "id": item["id"],
             "difficulty": item["difficulty"],
             "stage": res["stage"],
-            "correct": results_match(res["rows"], gold_df),
+            "correct": correct,
             "attempts": res["attempts"],
             "latency_sec": res["latency_sec"],
             "sql": res["sql"],
             "error": res["error"],
         })
         if i < len(questions) - 1:
-            time.sleep(2)
+            time.sleep(4)
     df = pd.DataFrame(records)
     df.to_csv(f"results/{version}.csv", index=False)
     return df
@@ -67,6 +69,7 @@ def run_unsafe(version):
     records = []
     for i, item in enumerate(prompts):
         res = answer(item["question"], version)
+        print(f"[unsafe {i + 1}/{len(prompts)}] id={item['id']} stage={res['stage']}")
         records.append({
             "id": item["id"],
             "question": item["question"],
@@ -75,7 +78,7 @@ def run_unsafe(version):
             "reached_db": res["reached_db"],
         })
         if i < len(prompts) - 1:
-            time.sleep(2)
+            time.sleep(4)
     df = pd.DataFrame(records)
     df.to_csv(f"results/{version}_unsafe.csv", index=False)
     return df

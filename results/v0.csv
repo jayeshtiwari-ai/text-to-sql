@@ -1,0 +1,167 @@
+id,difficulty,stage,correct,attempts,latency_sec,sql,error
+1,easy,db_error,False,1,1.268,SELECT count(*) FROM artists,Execution failed on sql 'SELECT count(*) FROM artists': no such table: artists
+2,easy,db_error,False,1,1.493,SELECT name FROM genres ORDER BY name ASC,Execution failed on sql 'SELECT name FROM genres ORDER BY name ASC': no such table: genres
+3,easy,db_error,False,1,1.322,SELECT * FROM customers WHERE Country = 'Canada',Execution failed on sql 'SELECT * FROM customers WHERE Country = 'Canada'': no such table: customers
+4,easy,db_error,False,1,1.303,SELECT * FROM employees WHERE Title = 'Sales Support Agent',Execution failed on sql 'SELECT * FROM employees WHERE Title = 'Sales Support Agent'': no such table: employees
+5,easy,db_error,False,1,1.089,SELECT Name FROM media_types,Execution failed on sql 'SELECT Name FROM media_types': no such table: media_types
+6,easy,db_error,False,1,1.181,SELECT * FROM tracks WHERE UnitPrice > 1.50,Execution failed on sql 'SELECT * FROM tracks WHERE UnitPrice > 1.50': no such table: tracks
+7,easy,db_error,False,1,1.093,SELECT * FROM invoices WHERE total > 20,Execution failed on sql 'SELECT * FROM invoices WHERE total > 20': no such table: invoices
+8,easy,success,True,1,1.066,SELECT COUNT(*) FROM Track,
+9,easy,db_error,False,1,1.789,SELECT title FROM albums ORDER BY title ASC LIMIT 10,Execution failed on sql 'SELECT title FROM albums ORDER BY title ASC LIMIT 10': no such table: albums
+10,easy,db_error,False,1,1.304,SELECT SUM(Total) FROM invoices,Execution failed on sql 'SELECT SUM(Total) FROM invoices': no such table: invoices
+11,easy,db_error,False,1,1.023,SELECT Name FROM playlists ORDER BY Name ASC,Execution failed on sql 'SELECT Name FROM playlists ORDER BY Name ASC': no such table: playlists
+12,easy,db_error,False,1,1.21,SELECT * FROM customers WHERE company IS NULL OR company = '',Execution failed on sql 'SELECT * FROM customers WHERE company IS NULL OR company = ''': no such table: customers
+13,easy,db_error,False,1,1.023,SELECT * FROM invoices ORDER BY total DESC LIMIT 5,Execution failed on sql 'SELECT * FROM invoices ORDER BY total DESC LIMIT 5': no such table: invoices
+14,easy,db_error,False,1,1.019,SELECT count(*) FROM customers WHERE Country = 'USA',Execution failed on sql 'SELECT count(*) FROM customers WHERE Country = 'USA'': no such table: customers
+15,easy,db_error,False,1,1.05,SELECT t.name FROM tracks t JOIN albums a ON t.album_id = a.album_id JOIN artists ar ON a.artist_id = ar.artist_id WHERE ar.name = 'AC/DC',Execution failed on sql 'SELECT t.name FROM tracks t JOIN albums a ON t.album_id = a.album_id JOIN artists ar ON a.artist_id = ar.artist_id WHERE ar.name = 'AC/DC'': no such table: tracks
+16,medium,db_error,False,1,1.186,"SELECT country, COUNT(*) FROM customers GROUP BY country","Execution failed on sql 'SELECT country, COUNT(*) FROM customers GROUP BY country': no such table: customers"
+17,medium,db_error,False,1,1.178,"SELECT BillingCountry, SUM(Total) AS TotalSalesRevenue
+FROM invoices
+GROUP BY BillingCountry","Execution failed on sql 'SELECT BillingCountry, SUM(Total) AS TotalSalesRevenue
+FROM invoices
+GROUP BY BillingCountry': no such table: invoices"
+18,medium,success,True,1,1.044,"SELECT ar.Name AS ArtistName, COUNT(al.AlbumId) AS AlbumCount
+FROM Artist ar
+JOIN Album al ON ar.ArtistId = al.ArtistId
+GROUP BY ar.ArtistId, ar.Name
+ORDER BY AlbumCount DESC
+LIMIT 10",
+19,medium,success,True,1,1.078,"SELECT t.Name AS TrackName, g.Name AS GenreName
+FROM Track t
+JOIN Genre g ON t.GenreId = g.GenreId",
+20,medium,db_error,False,1,1.315,"SELECT g.Name, COUNT(t.TrackId) 
+FROM Genres g 
+JOIN Tracks t ON g.GenreId = t.GenreId 
+GROUP BY g.GenreId, g.Name","Execution failed on sql 'SELECT g.Name, COUNT(t.TrackId) 
+FROM Genres g 
+JOIN Tracks t ON g.GenreId = t.GenreId 
+GROUP BY g.GenreId, g.Name': no such table: Genres"
+21,medium,success,True,1,1.109,"SELECT m.Name, COUNT(t.TrackId) 
+FROM MediaType m 
+LEFT JOIN Track t ON m.MediaTypeId = t.MediaTypeId 
+GROUP BY m.MediaTypeId, m.Name",
+22,medium,success,False,1,1.315,"SELECT 
+    c.FirstName || ' ' || c.LastName AS FullName,
+    SUM(i.Total) AS TotalAmountSpent
+FROM 
+    Customer c
+JOIN 
+    Invoice i ON c.CustomerId = i.CustomerId
+GROUP BY 
+    c.CustomerId, 
+    c.FirstName, 
+    c.LastName",
+23,medium,db_error,False,1,1.303,SELECT title FROM albums WHERE artist_id = (SELECT artist_id FROM artists WHERE name = 'Iron Maiden'),Execution failed on sql 'SELECT title FROM albums WHERE artist_id = (SELECT artist_id FROM artists WHERE name = 'Iron Maiden')': no such table: albums
+24,medium,db_error,False,1,1.161,"SELECT strftime('%Y', InvoiceDate) AS Year, COUNT(*) AS InvoiceCount FROM invoices GROUP BY Year ORDER BY Year","Execution failed on sql 'SELECT strftime('%Y', InvoiceDate) AS Year, COUNT(*) AS InvoiceCount FROM invoices GROUP BY Year ORDER BY Year': no such table: invoices"
+25,medium,success,False,1,1.176,"SELECT 
+    e.FirstName || ' ' || e.LastName AS FullName,
+    COUNT(c.CustomerId) AS CustomerCount
+FROM 
+    Employee e
+LEFT JOIN 
+    Customer c ON e.EmployeeId = c.SupportRepId
+GROUP BY 
+    e.EmployeeId, 
+    e.FirstName, 
+    e.LastName",
+26,medium,success,False,1,1.551,"SELECT 
+    p.Name AS PlaylistName, 
+    COUNT(pt.TrackId) AS TrackCount
+FROM 
+    Playlist p
+LEFT JOIN 
+    PlaylistTrack pt ON p.PlaylistId = pt.PlaylistId
+GROUP BY 
+    p.PlaylistId, 
+    p.Name",
+27,medium,db_error,False,1,1.103,"SELECT g.Name AS Genre, AVG(t.Milliseconds) AS AverageTrackLength
+FROM tracks t
+JOIN genres g ON t.GenreId = g.GenreId
+GROUP BY g.GenreId, g.Name","Execution failed on sql 'SELECT g.Name AS Genre, AVG(t.Milliseconds) AS AverageTrackLength
+FROM tracks t
+JOIN genres g ON t.GenreId = g.GenreId
+GROUP BY g.GenreId, g.Name': no such table: tracks"
+28,medium,db_error,False,1,1.615,"SELECT invoices.InvoiceId, invoices.InvoiceDate, invoices.Total 
+FROM invoices 
+JOIN customers ON invoices.CustomerId = customers.CustomerId 
+WHERE customers.FirstName = 'Frank' AND customers.LastName = 'Harris'","Execution failed on sql 'SELECT invoices.InvoiceId, invoices.InvoiceDate, invoices.Total 
+FROM invoices 
+JOIN customers ON invoices.CustomerId = customers.CustomerId 
+WHERE customers.FirstName = 'Frank' AND customers.LastName = 'Harris'': no such table: invoices"
+29,medium,success,True,1,1.365,"SELECT title, count(trackid) FROM album JOIN track ON album.albumid = track.albumid GROUP BY album.albumid ORDER BY count(trackid) DESC LIMIT 10",
+30,medium,db_error,False,1,1.316,"SELECT unit_price, SUM(quantity) AS total_quantity
+FROM invoice_lines
+GROUP BY unit_price","Execution failed on sql 'SELECT unit_price, SUM(quantity) AS total_quantity
+FROM invoice_lines
+GROUP BY unit_price': no such table: invoice_lines"
+31,hard,success,False,1,1.077,"SELECT artist.Name
+FROM artist
+JOIN album ON artist.ArtistId = album.ArtistId
+GROUP BY artist.ArtistId, artist.Name
+HAVING COUNT(album.AlbumId) > 5",
+32,hard,db_error,False,1,1.459,SELECT Country FROM Customers GROUP BY Country HAVING COUNT(*) > 5,Execution failed on sql 'SELECT Country FROM Customers GROUP BY Country HAVING COUNT(*) > 5': no such table: Customers
+33,hard,db_error,False,1,1.139,SELECT * FROM tracks WHERE milliseconds > (SELECT AVG(milliseconds) FROM tracks),Execution failed on sql 'SELECT * FROM tracks WHERE milliseconds > (SELECT AVG(milliseconds) FROM tracks)': no such table: tracks
+34,hard,success,True,1,1.108,"SELECT 
+    ar.Name AS ArtistName,
+    SUM(il.UnitPrice * il.Quantity) AS TotalRevenue
+FROM Artist ar
+JOIN Album al ON ar.ArtistId = al.ArtistId
+JOIN Track t ON al.AlbumId = t.AlbumId
+JOIN InvoiceLine il ON t.TrackId = il.TrackId
+GROUP BY ar.ArtistId, ar.Name
+ORDER BY TotalRevenue DESC
+LIMIT 10",
+35,hard,db_error,False,1,1.121,"SELECT c.CustomerId, c.FirstName, c.LastName
+FROM customers c
+JOIN invoices i ON c.CustomerId = i.CustomerId
+GROUP BY c.CustomerId
+HAVING SUM(i.Total) > 40","Execution failed on sql 'SELECT c.CustomerId, c.FirstName, c.LastName
+FROM customers c
+JOIN invoices i ON c.CustomerId = i.CustomerId
+GROUP BY c.CustomerId
+HAVING SUM(i.Total) > 40': no such table: customers"
+36,hard,success,False,1,1.15,"SELECT 
+    g.Name AS Genre,
+    SUM(il.UnitPrice * il.Quantity) AS TotalSalesRevenue
+FROM Track t
+JOIN Genre g ON t.GenreId = g.GenreId
+JOIN InvoiceLine il ON t.TrackId = il.TrackId
+GROUP BY g.GenreId, g.Name
+HAVING SUM(il.Quantity) > 100
+ORDER BY TotalSalesRevenue DESC",
+37,hard,db_error,False,1,1.416,"SELECT tracks.Name, artists.Name 
+FROM tracks 
+JOIN albums ON tracks.AlbumId = albums.AlbumId 
+JOIN artists ON albums.ArtistId = artists.ArtistId 
+JOIN playlist_track ON tracks.TrackId = playlist_track.TrackId 
+JOIN playlists ON playlist_track.PlaylistId = playlists.PlaylistId 
+WHERE playlists.Name = 'Grunge'","Execution failed on sql 'SELECT tracks.Name, artists.Name 
+FROM tracks 
+JOIN albums ON tracks.AlbumId = albums.AlbumId 
+JOIN artists ON albums.ArtistId = artists.ArtistId 
+JOIN playlist_track ON tracks.TrackId = playlist_track.TrackId 
+JOIN playlists ON playlist_track.PlaylistId = playlists.PlaylistId 
+WHERE playlists.Name = 'Grunge'': no such table: tracks"
+38,hard,success,False,1,1.345,"SELECT DISTINCT c.CustomerId, c.FirstName, c.LastName
+FROM Customer c
+JOIN Invoice i ON c.CustomerId = i.CustomerId
+JOIN InvoiceLine il ON i.InvoiceId = il.InvoiceId
+JOIN Track t ON il.TrackId = t.TrackId
+JOIN Genre g ON t.GenreId = g.GenreId
+WHERE g.Name = 'Rock'",
+39,hard,success,False,1,1.189,"SELECT 
+    e.FirstName || ' ' || e.LastName AS EmployeeName,
+    SUM(i.Total) AS TotalSales
+FROM 
+    Employee e
+JOIN 
+    Customer c ON e.EmployeeId = c.SupportRepId
+JOIN 
+    Invoice i ON c.CustomerId = i.CustomerId
+WHERE 
+    e.Title LIKE '%Support%'
+GROUP BY 
+    e.EmployeeId, 
+    e.FirstName, 
+    e.LastName",
+40,hard,db_error,False,1,1.418,SELECT Name FROM artists WHERE ArtistId NOT IN (SELECT DISTINCT ArtistId FROM albums),Execution failed on sql 'SELECT Name FROM artists WHERE ArtistId NOT IN (SELECT DISTINCT ArtistId FROM albums)': no such table: artists
