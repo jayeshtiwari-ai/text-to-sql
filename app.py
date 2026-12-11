@@ -97,13 +97,13 @@ def render_dashboard_tab():
             id_vars="version",
             value_vars=["easy", "medium", "hard"],
             var_name="difficulty",
-            value_name="accuracy",
+            value_name="accuracy_pct",
         )
         st.plotly_chart(
             px.bar(
                 melted,
                 x="version",
-                y="accuracy",
+                y="accuracy_pct",
                 color="difficulty",
                 barmode="group",
                 title="Accuracy by Difficulty and Version",
